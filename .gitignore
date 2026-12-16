@@ -1,0 +1,8 @@
+node_modules
+dist
+standalone
+test-results
+playwright-report
+*.zip
+build-standalone
+release
