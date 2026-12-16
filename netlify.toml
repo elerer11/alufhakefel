@@ -1,0 +1,9 @@
+# הגדרת הבנייה ל־Netlify (גוברת על ההגדרות בממשק של Netlify).
+# בלי הקובץ הזה, אתר שמחובר לריפוזיטורי מפרסם את קוד המקור כמו שהוא, ומתקבל דף לבן:
+# index.html שבשורש מפנה ל־/src/main.tsx, שהדפדפן לא יכול להריץ. האפליקציה הבנויה נמצאת ב־dist.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
