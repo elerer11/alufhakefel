@@ -1,0 +1,358 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* פונטים מקומיים בלבד (חבילות npm) – אין טעינה מ־CDN */
+@import "@fontsource/heebo/400.css";
+@import "@fontsource/heebo/500.css";
+@import "@fontsource/heebo/700.css";
+@import "@fontsource/heebo/800.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@theme {
+  --font-sans: "Heebo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-page: var(--page);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-world: var(--world);
+  --color-focus: var(--focus);
+}
+
+/* ---------- ערכות צבע: כהה (ברירת מחדל) ובהיר ---------- */
+:root,
+.dark {
+  --page: #020617;
+  --surface: #0f172a;
+  --surface-2: #1e293b;
+  --ink: #f8fafc;
+  --ink-muted: #cbd5e1;
+  --line: rgb(255 255 255 / 0.18);
+  --accent: #22d3ee;
+  --accent-ink: #042f2e;
+  --focus: #fde047;
+  --cyan: #06b6d4;
+  --cyan-2: #22d3ee;
+  --fuchsia: #d946ef;
+  --rose: #f43f5e;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --violet: #a78bfa;
+  --violet-ink: #1e1035;
+  --fuchsia-ink: #1e1035;
+  color-scheme: dark;
+}
+.light {
+  --page: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #e2e8f0;
+  --ink: #0f172a;
+  --ink-muted: #334155;
+  --line: rgb(15 23 42 / 0.25);
+  --accent: #0e7490;
+  --accent-ink: #ffffff;
+  --focus: #7c2d12;
+  --cyan: #0e7490;
+  --cyan-2: #0e7490;
+  --fuchsia: #a21caf;
+  --rose: #be123c;
+  --emerald: #047857;
+  --amber: #b45309;
+  --violet: #6d28d9;
+  --violet-ink: #ffffff;
+  --fuchsia-ink: #ffffff;
+  color-scheme: light;
+}
+
+/* ---------- עולמות: רק פרטי צבע של העולם ---------- */
+[data-world="default_bootcamp"] { --world: #34d399; }
+[data-world="sci_fi"] { --world: #a78bfa; }
+[data-world="fantasy"] { --world: #f0abfc; }
+[data-world="sports"] { --world: #fbbf24; }
+.light[data-world="default_bootcamp"], .light [data-world="default_bootcamp"] { --world: #047857; }
+.light[data-world="sci_fi"], .light [data-world="sci_fi"] { --world: #6d28d9; }
+.light[data-world="fantasy"], .light [data-world="fantasy"] { --world: #a21caf; }
+.light[data-world="sports"], .light [data-world="sports"] { --world: #b45309; }
+
+/* צבעי מצב שליטה – פלטת Okabe–Ito (בטוחה לעיוורי צבעים), תמיד יחד עם סמל וטקסט */
+:root {
+  --mastery-unseen: #94a3b8;
+  --mastery-learning: #e69f00;
+  --mastery-independent: #56b4e9;
+  --mastery-stable: #009e73;
+  --mastery-refresh: #cc79a7;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* פוקוס נראה תמיד */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+/* אזור התוכן מקבל מיקוד בתכנות במעבר מסך – בלי מסגרת */
+main[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* ביטוי חשבוני, שבר התקדמות ולוח מקשים – מבודדים LTR */
+.math-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* מטרות מגע של 48px לפחות */
+.touch-target {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* מחלקות הילה (רק כשאינן מטשטשות ספרות; לא בשימוש במסך הפתרון) */
+.text-glow-cyan { text-shadow: 0 0 12px rgb(34 211 238 / 0.55); }
+.text-glow-fuchsia { text-shadow: 0 0 12px rgb(217 70 239 / 0.55); }
+.text-glow-emerald { text-shadow: 0 0 12px rgb(16 185 129 / 0.55); }
+.text-glow-amber { text-shadow: 0 0 12px rgb(245 158 11 / 0.55); }
+.box-glow-cyan { box-shadow: 0 0 0 1px rgb(34 211 238 / 0.6), 0 0 24px rgb(34 211 238 / 0.35); }
+.box-glow-fuchsia { box-shadow: 0 0 0 1px rgb(217 70 239 / 0.6), 0 0 24px rgb(217 70 239 / 0.35); }
+.box-glow-amber { box-shadow: 0 0 0 1px rgb(245 158 11 / 0.6), 0 0 24px rgb(245 158 11 / 0.35); }
+.light .text-glow-cyan, .light .text-glow-fuchsia, .light .text-glow-emerald, .light .text-glow-amber { text-shadow: none; }
+.light .box-glow-cyan, .light .box-glow-fuchsia, .light .box-glow-amber { box-shadow: 0 1px 3px rgb(15 23 42 / 0.25); }
+
+/* כרטיס ״זכוכית״ */
+.glass {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+
+/* רקע מסכי בית ועולמות: רשת פרספקטיבה, נקודות אור, החשכת שוליים */
+.world-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.world-backdrop .grid-floor {
+  position: absolute;
+  inset: 45% -50% -40% -50%;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--world) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--world) 30%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform: perspective(1000px) rotateX(60deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, transparent, black 30%);
+}
+.world-backdrop .orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+.world-backdrop .vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(2 6 23 / 0.7));
+}
+.world-backdrop .world-scene {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(42vh, 56.25vw);
+  opacity: 0.4;
+  mask-image: linear-gradient(to bottom, transparent, black 35%);
+}
+.light .world-backdrop .world-scene { opacity: 0.16; }
+/* מסך הפתרון ושאר המסכים: רקע יציב, רמז לעולם בלבד */
+.world-backdrop .world-hint {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6px;
+  background: var(--world);
+}
+
+/* מצב רגוע: שקט חזותי – בלי נקודות אור, בלי זוהר ובלי ריחוף */
+.calm .world-backdrop .orb { display: none; }
+.calm .world-backdrop .world-scene { opacity: 0.2; }
+.light.calm .world-backdrop .world-scene { opacity: 0.1; }
+.calm [class*="text-glow-"] { text-shadow: none !important; }
+.calm [class*="box-glow-"] { box-shadow: none !important; }
+
+.light .world-backdrop .vignette { background: radial-gradient(ellipse at center, transparent 60%, rgb(148 163 184 / 0.35)); }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+/* מצב רגוע ותנועה מופחתת: בלי תנועה דקורטיבית */
+.calm .float-slow,
+.reduce-motion .float-slow { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .float-slow { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+.safe-area {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  padding-left: max(env(safe-area-inset-left), 0.75rem);
+  padding-right: max(env(safe-area-inset-right), 0.75rem);
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
+
+/* גשר הכפל: קיפלי חוצה את הגשר (בתנועה מופחתת – מופיע בצד השני, בלי אנימציה) */
+@keyframes kifli-cross {
+  from {
+    transform: translateX(-10rem);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.kifli-cross {
+  animation: kifli-cross 1.4s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kifli-cross {
+    animation: none;
+  }
+}
+
+/* מסיבת בלונים: נצנוץ קצר בפיצוץ נכון */
+@keyframes sparkle {
+  from {
+    transform: translate(-50%, 0) scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -1.5rem) scale(1.4);
+    opacity: 0;
+  }
+}
+.sparkle {
+  animation: sparkle 0.5s ease-out both;
+  pointer-events: none;
+}
+
+/* זזים עם קיפלי: קיפלי מדגים כל תנועה. בתנועה מופחתת – איור סטטי בלבד */
+@keyframes mv-jump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18%); }
+}
+@keyframes mv-stretch {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.12); }
+}
+@keyframes mv-arms {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes mv-one-leg {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes mv-toes {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(10%) rotate(12deg); }
+}
+@keyframes mv-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.mv-jump { animation: mv-jump 0.8s ease-in-out infinite; }
+.mv-stretch { animation: mv-stretch 2s ease-in-out infinite; transform-origin: bottom; }
+.mv-arms { animation: mv-arms 1.2s ease-in-out infinite; }
+.mv-one_leg { animation: mv-one-leg 2.4s ease-in-out infinite; transform-origin: bottom; }
+.mv-toes { animation: mv-toes 2s ease-in-out infinite; transform-origin: bottom; }
+.mv-breathe { animation: mv-breathe 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sparkle, .mv-jump, .mv-stretch, .mv-arms, .mv-one_leg, .mv-toes, .mv-breathe {
+    animation: none;
+  }
+}
+
+/* דפים להדפסה (סעיף 4י): רק הדף עצמו, בשחור על לבן, בעמוד A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  :root,
+  .light,
+  html {
+    --page: #fff !important;
+    --surface: #fff !important;
+    --surface-2: #fff !important;
+    --ink: #000 !important;
+    --ink-muted: #333 !important;
+    --line: #777 !important;
+  }
+  body:has(.print-area) #root > :not(main) {
+    display: none !important;
+  }
+  .print-area,
+  .print-area .glass {
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .print-sheet {
+    color: #000;
+    font-size: 12pt;
+  }
+  .family-card,
+  [data-testid='bingo-board'] {
+    break-inside: avoid;
+  }
+}
