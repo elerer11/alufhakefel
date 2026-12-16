@@ -57,6 +57,9 @@ npm run release
 - `npm run release` – בונה הכול ואורז ב־`release/`: `aluf-hakefel-source.zip`, `aluf-hakefel-netlify.zip`, `standalone/index.html` ו־`parent-guide.html`. דורש את הפקודה `zip`. לא מפרסם שום דבר.
 - `npm run icons` – מייצר מחדש את אייקוני ה־PNG מ־`public/icons/icon.svg`.
 
+## פרסום מהריפוזיטורי ב־Netlify
+`netlify.toml` מגדיר ל־Netlify לבנות (`npm run build`, Node 22) ולפרסם את התיקייה `dist`. ההגדרה בקובץ גוברת על ההגדרות בממשק של Netlify. בלי בנייה, Netlify מפרסם את קוד המקור עצמו, ומתקבל דף לבן: ה־`index.html` שבשורש מפנה ל־`/src/main.tsx`, שהדפדפן לא יכול להריץ.
+
 ## שינוי ערכים
 כל ערך מספרי (ספים, זמנים, נקודות, מרווחי חזרה, קצב המשחקים) נמצא ב־`src/domain/config.ts`. משנים שם ובונים מחדש. טקסטי הליבה ב־`src/content/he.ts`, המעבדה ב־`he-lab.ts`, משחקי הלמידה ב־`he-games.ts`, משחקי ההפסקה ב־`he-break.ts`, ואזור ההורים ודפי ההדפסה ב־`he-parent.ts`. `src/content/fullStrings.ts` מאחד אותם, ונטען רק בקבצים הנפרדים (מעבדה, משחקים, אזור הורים).
 
